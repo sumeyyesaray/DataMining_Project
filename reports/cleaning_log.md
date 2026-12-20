@@ -77,7 +77,7 @@ Per record (missing among language, license, description):
 - `watchers_count`/`watchers` verified equal to `stargazers_count` in 100% of raw items → excluded (not present in interim). `score`, URL fields, owner object excluded at flattening.
 - 94 repos have pushed_at < created_at (import/transfer history) → kept, flagged `push_before_create`.
 - 74 repos have size_kb == 0 → kept, flagged `size_zero`.
-- language NaN → 'Unknown'; license NaN → 'None' (no license detected); NOASSERTION kept as own category. No numeric values missing; numeric imputation left to the Phase 5 pipeline.
+- language NaN → 'Unknown'; license NaN → 'NoLicense' (no license detected); NOASSERTION kept as own category. No numeric values missing; numeric imputation left to the Phase 5 pipeline.
 - Rare categories: languages/licenses with < 1% share → 'Other' (237 → 19 language levels, 37 → 8 license levels). Uses counts only, no target.
 
 ## Target
