@@ -69,7 +69,10 @@
   ],
   "reference_date": "2026-12-07 15:32:16+00:00",
   "random_state": 42,
+  "group_col": "sample_day",
   "notes": [
+    "Load CSVs only with src.utils.load_csv / load_clean (keep_default_na=False), never plain pd.read_csv.",
+    "Rows are clustered by collection day (group_col = sample_day, 40 days). The train/test split (data/processed/split.csv) and all CV in Phase 5 use StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) with groups = sample_day, so no day appears on both sides.",
     "language_grp / license_grp are for EDA only (grouped on full data by frequency, no target).",
     "Phase 5 models use raw language / license from 'categorical_model'; rare levels are grouped inside the Pipeline with OneHotEncoder(min_frequency=0.01, handle_unknown='infrequent_if_exist'), fit on training folds only.",
     "Phase 5: compare models with and without 'reverse_causality_check' features (possible reverse causality: may be consequences of popularity).",

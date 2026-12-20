@@ -1,0 +1,4 @@
+star_band,test,train,pct_test,pct_train,pct_all
+low,3663,14538,73.25,72.92,72.99
+medium,1155,4732,23.1,23.73,23.61
+high,183,667,3.66,3.35,3.41
