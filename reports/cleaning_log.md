@@ -2,6 +2,7 @@
 
 - Input: `data/interim/repos_flat.csv` (24938 rows)
 - Output: `data/processed/repos_clean.csv` (24938 rows, 35 columns) + `data/processed/feature_spec.json`
+- Public sample (committed): `data/sample/repos_clean_sample.csv` (200 rows, stratified by star_band, random_state=42, without full_name)
 - **REFERENCE_DATE = 2026-12-07T15:32:16+00:00** (last successful API request in `data/raw/collection_log.csv`;
   collection window 2026-12-07T14:58:57+00:00 → 2026-12-07T15:32:16+00:00)
 - RANDOM_STATE = 42; python 3.11.1, pandas 2.3.2, numpy 2.3.2,
