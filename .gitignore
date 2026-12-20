@@ -15,3 +15,7 @@ venv/
 # derived data tables (contain owner logins; rebuild with collect.py + build_dataset.py + notebooks)
 data/interim/*.csv
 data/processed/*.csv
+
+# public 200-row sample without owner logins (committed on purpose)
+!data/sample/
+!data/sample/*.csv
