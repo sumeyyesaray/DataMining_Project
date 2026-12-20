@@ -1,0 +1,78 @@
+{
+  "target": "star_band",
+  "id": [
+    "repo_id",
+    "full_name"
+  ],
+  "meta": [
+    "sample_day",
+    "raw_file",
+    "fetched_at",
+    "created_at",
+    "pushed_at"
+  ],
+  "numeric": [
+    "size_kb",
+    "open_issues",
+    "topics_count",
+    "description_len",
+    "repo_age_days",
+    "days_since_push"
+  ],
+  "numeric_log_alternatives": [
+    "log_size_kb",
+    "log_open_issues"
+  ],
+  "categorical": [
+    "language_grp",
+    "license_grp",
+    "owner_type",
+    "has_wiki",
+    "has_pages",
+    "has_discussions",
+    "archived"
+  ],
+  "derived_redundant": [
+    "has_license",
+    "has_description",
+    "has_topics"
+  ],
+  "quality_flags": [
+    "push_before_create",
+    "size_zero"
+  ],
+  "eda_only": [
+    "stars",
+    "forks",
+    "log_stars",
+    "log_forks"
+  ],
+  "text": [
+    "description"
+  ],
+  "raw_category": [
+    "language",
+    "license"
+  ],
+  "categorical_model": [
+    "language",
+    "license",
+    "owner_type",
+    "has_wiki",
+    "has_pages",
+    "has_discussions",
+    "archived"
+  ],
+  "reverse_causality_check": [
+    "open_issues",
+    "days_since_push"
+  ],
+  "reference_date": "2026-12-07 15:32:16+00:00",
+  "random_state": 42,
+  "notes": [
+    "language_grp / license_grp are for EDA only (grouped on full data by frequency, no target).",
+    "Phase 5 models use raw language / license from 'categorical_model'; rare levels are grouped inside the Pipeline with OneHotEncoder(min_frequency=0.01, handle_unknown='infrequent_if_exist'), fit on training folds only.",
+    "Phase 5: compare models with and without 'reverse_causality_check' features (possible reverse causality: may be consequences of popularity).",
+    "Feature list is fixed: has_homepage, has_issues, is_template, updated_at are NOT added (updated_at changes with star activity -> leakage risk)."
+  ]
+}
