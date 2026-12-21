@@ -1,0 +1,5 @@
+cluster,low,medium,high
+"0: Younger, quiet repos",6001,1731,144
+"1: Old, dormant small repos",6611,1480,56
+"2: Active, maintained projects",2581,2137,611
+"3: Undocumented repos (no description, no topics)",3008,539,39
