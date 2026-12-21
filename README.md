@@ -14,6 +14,8 @@ All results are correlational: no causal claims are made.
 collect.py              Phase 1: collect raw Search API pages (needs GITHUB_TOKEN)
 build_dataset.py        Phase 1: flatten raw pages -> data/interim/repos_flat.csv, add star_band
 src/utils.py            shared loaders (NA-safe CSV reading, feature spec, split), RANDOM_STATE = 42
+scripts/
+  build_presentation.py   slide figures (reports/figures/slides_*.png) + reports/presentation.pptx
 notebooks/
   02_cleaning.ipynb       cleaning, feature engineering, cleaning log
   03_eda.ipynb            descriptive statistics, distributions, correlations, tests, CIs, train/test split
@@ -31,6 +33,9 @@ reports/
   tables/     all result tables (NN_*.csv)
   cleaning_log.md, eda_summary.md, clustering_summary.md,
   classification_summary.md, text_mining_summary.md
+  final_report.md / .pdf  final report (body 15 pages + appendices)
+  presentation.pptx       12-slide presentation with speaker notes
+  submission_checklist.md handout section 6 checklist with evidence
 docs/
   data_dictionary.md      every column: type, unit, source/formula, role
   collection_summary.md   endpoint, sampling, pagination, rate limits, errors, versions
@@ -80,6 +85,9 @@ Get-Content .env | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$k"
 | 5 | `notebooks/04_clustering.ipynb` | `reports/figures/04_*`, `reports/tables/04_*`, `reports/clustering_summary.md` | < 1 min |
 | 6 | `notebooks/05_classification.ipynb` | `models/*`, `reports/figures/05_*`, `reports/tables/05_*`, `reports/classification_summary.md` | ~7 min (hyper-parameter search) |
 | 7 | `notebooks/06_text_mining.ipynb` | `reports/figures/06_*`, `reports/tables/06_*`, `reports/text_mining_summary.md` | ~1 min (reads `data/raw/` read-only) |
+| 8 | `python scripts/build_presentation.py` | `reports/figures/slides_*.png`, `reports/presentation.pptx` | < 1 min |
+
+**To rebuild the presentation** (step 8), install the optional dependency first: `pip install python-pptx` (not in `requirements.txt`, because the analysis does not need it). The PCA slide figure needs `data/processed/repos_clean.csv`; without it, run `python scripts/build_presentation.py --skip-figures` to reuse the committed `slides_*.png`.
 
 Times were measured on a 16-thread laptop. To execute a notebook headless:
 
