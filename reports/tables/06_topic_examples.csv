@@ -1,0 +1,31 @@
+topic,name,repo_id,weight,"description (truncated, URLs/@mentions masked)",topics (tags)
+0,Web front-end (HTML/CSS/JS),557353505,0.165,躲避怪物追捕的小游戏,"css, html, javascript"
+0,Web front-end (HTML/CSS/JS),252041821,0.158,"Creacion de pagina con pequeños juegos en JS, creada solo con html, JavaScript y css ","css, javascript, juego-ejemplo"
+0,Web front-end (HTML/CSS/JS),376710174,0.138,"Responsive-Resume-Cv Using HTML, CSS and JavaScript","css3, html5, javascript, resume"
+1,Python packages & tools,587390200,0.372,微信读书 每日一答辅助，适配macos，支持自动答题,"python3, weread"
+1,Python packages & tools,697742273,0.372,开源的安卓全版本ROM处理工具,"android-rom, android-rom-tool, python"
+1,Python packages & tools,186089781,0.372,:cloud: WordCloudでの日本語文章をMecab（形態素解析エンジン）を使用せずに形態素解析チックな表示を実現するスクリプト,"python, python3, wordcloud"
+2,Research code releases,237665102,0.31,A code for velocity-based Lagrangian and Eulerian PT expansions of redshift-space distortions.,
+2,Research code releases,242456882,0.28,Collection of source code for Rosetta Code,
+2,Research code releases,167811748,0.27,This is the source code of the Vanganth's extender for Interlude.,
+3,Paper implementations (PyTorch),266921201,0.335,"PSR-7, 15, 17 implementation.","php-psr, psr-15, psr-17, psr-7"
+3,Paper implementations (PyTorch),229741236,0.319,Implementation of Thin-Plate-Splines (TPS) in PyTorch.,
+3,Paper implementations (PyTorch),351529183,0.284,Unofficail pytorch implementation of BigBiGAN,
+4,Mobile apps (Android/iOS/Flutter),850339360,0.323,Приложение локально запускает ByeDPI и перенаправляет весь трафик через него,"android, byedpi"
+4,Mobile apps (Android/iOS/Flutter),233981794,0.323,Android 项目开发一键快速集成网络框架、MVP框架、APP版本升级、图片选择拍照、Recyclerview适配器帮助类、常用工具类、图片加载Glide，可以在引入框架后直接开始业务开发，节省新建项目后需要复制创建项目框架的时间。,
+4,Mobile apps (Android/iOS/Flutter),234050037,0.305,Android TextView部分文字变色、改变大小、点击工具类。轻量级富文本实现,"android, kotlin, spannableclick, spannablestring"
+5,API clients & wrappers,372490933,0.375,JMAP API for Roundcube Webmail,
+5,API clients & wrappers,167782459,0.375,ReyclerView 列表选择工具，提供单选、多选等解耦 Api,
+5,API clients & wrappers,186131921,0.283,A Client for the MTurk Requester API ,"boto3, cloudyr, mturk, r, reticulate"
+6,Machine & deep learning,252158498,0.22,Cthulhu: Deep Learning for demons,
+6,Machine & deep learning,850399283,0.215,Repository for ENEL 645 - Data Mining and Machine Learning.,
+6,Machine & deep learning,186155212,0.204,"Just enough Python for Data Science, Machine Learning, Deep Learning and AI",training
+7,Generic tools & libraries (catch-all),622025828,0.165,C# library for OpenLibrary by the InternetArchive,"internetarchive, isbn, openlibrary"
+7,Generic tools & libraries (catch-all),182283019,0.154,Simple anticheat plugin for nukkit,
+7,Generic tools & libraries (catch-all),549095586,0.146,A simple and minimal game engine library built in rust.,"engine, game, game-dev, game-development, game-engine, glfw"
+8,React / TypeScript ecosystem,234956963,0.239,Трекер задач и времени,"lorder, react, reactjs"
+8,React / TypeScript ecosystem,304372843,0.238,React implementation of the Loqate API.,"address-search, loqate, react"
+8,React / TypeScript ecosystem,439831331,0.23,一个开箱可用的Amis + React 低代码开发环境,"amis, react-amis-admin, template"
+9,Open-source & Hacktoberfest projects,372505891,0.253,Subject 14 - Project One: Supermarket Cashier,
+9,Open-source & Hacktoberfest projects,587124162,0.253,3v Cellphone Rumble for the GCC and Phob GCC project.,
+9,Open-source & Hacktoberfest projects,394581532,0.208,The parca project website and documentation.,"documentation, docusaurus, hacktoberfest"
