@@ -149,7 +149,7 @@ We chose k = 4 because it has the highest silhouette, is parsimonious, and gives
 | Old, dormant small repos | 8,147 (32.7 %) | 412 | 0 | 0 | 54 | 2,478 | 1,972 | 16 % | 49 % |
 | Undocumented repos | 3,586 (14.4 %) | 880 | 0 | 0 | 0 | 1,894 | 1,334 | 25 % | 62 % |
 
-**Second method and projection.** Ward hierarchical clustering was run on a 5,000-repository subsample because of memory limits; its dendrogram is Appendix Figure C3. It agrees only moderately with k-means (ARI = 0.29). The "undocumented" and "active" segments are recovered, but the split between young and old quiet repositories is not.
+**Second method and projection.** Ward hierarchical clustering [10] was run on a 5,000-repository subsample because of memory limits; its dendrogram is Appendix Figure C3. It agrees only moderately with k-means (ARI = 0.29). The "undocumented" and "active" segments are recovered, but the split between young and old quiet repositories is not.
 
 In PCA, PC1 explains 28.5 % of the variance (activity and richness) and PC2 21.9 % (age and documentation). Half of the variance is therefore not visible in two dimensions. Figure 5 shows that the clusters touch without gaps.
 
@@ -285,19 +285,21 @@ Future work: (1) A **longitudinal design**: measure the predictors at time t and
 
 [9] Hubert, L., & Arabie, P. (1985). Comparing partitions. *Journal of Classification*, 2, 193–218.
 
-[10] Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+[10] Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. *Journal of the American Statistical Association*, 58(301), 236–244.
 
-[11] Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
+[11] Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
 
-[12] Harris, C. R., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362.
+[12] Virtanen, P., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272.
 
-[13] McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61.
+[13] Harris, C. R., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362.
 
-[14] Seabold, S., & Perktold, J. (2010). Statsmodels: econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*.
+[14] McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61.
 
-[15] Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95.
+[15] Seabold, S., & Perktold, J. (2010). Statsmodels: econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*, 92–96.
 
-[16] Waskom, M. L. (2021). seaborn: statistical data visualization. *Journal of Open Source Software*, 6(60), 3021.
+[16] Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95.
+
+[17] Waskom, M. L. (2021). seaborn: statistical data visualization. *Journal of Open Source Software*, 6(60), 3021.
 
 </div>
 
