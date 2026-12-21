@@ -1,0 +1,6 @@
+comparison,ARI
+"5 seeds, pairwise (min)",0.9968588811652175
+"5 seeds, pairwise (mean)",0.9985457584970397
+StandardScaler vs RobustScaler,0.7558998336641484
+numeric only vs numeric + booleans (k = 4),0.5006035555131584
+"k-means vs Ward (5,000 subsample, k = 4)",0.2885312909838293
