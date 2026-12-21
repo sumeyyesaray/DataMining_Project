@@ -112,7 +112,7 @@ All steps are in `notebooks/02_cleaning.ipynb` and logged in `reports/cleaning_l
 
 | Test | Statistic | p | Effect size | Decision and interpretation |
 |---|---|---|---|---|
-| Kruskal–Wallis: age by band | H = 23.7, df = 2 | 7.1 × 10⁻⁶ | ε² = 0.001 (negligible) | Reject H0, but the effect is practically irrelevant. In Bonferroni Mann–Whitney post-hoc tests only low vs medium is significant (r = 0.04). |
+| Kruskal–Wallis: age by band | H = 23.7, df = 2 | 7.1 × 10⁻⁶ | ε² = 0.001 (negligible) | Reject H0, but the effect is practically irrelevant. In Bonferroni Mann–Whitney post-hoc tests (SciPy [12]) only low vs medium is significant (r = 0.04). |
 | χ²: license group × band | χ² = 580.3, df = 14 | 8.4 × 10⁻¹¹⁵ | Cramér's V = 0.108 (small) | Reject H0. The association is driven by unlicensed repositories: 1.6 % high vs 3.5–7.2 % for licensed groups (Figure 3). |
 
 Both tests assume independent observations, but repositories are clustered in 40 days. **The p-values are therefore optimistic.** This matters most for age, which is almost constant within a day, so the effective sample size is closer to 40 days than to 24,938 rows. We base the practical conclusions on the effect sizes: age has no relevant association with the band, and license has a small one.
@@ -132,9 +132,9 @@ Both tests assume independent observations, but repositories are clustered in 40
 
 **Features.** We clustered on the six numeric predictors (`notebooks/04_clustering.ipynb`). Size, issues, topics and description length were `log1p`-transformed; age and push recency were used raw, since they are symmetric. Everything was standardised and Euclidean distance was used. Neither the target nor stars or forks were used. **Booleans excluded.** In a first run with the boolean flags included, rare standardised 0/1 flags dominated the distance (an archived repository gets z ≈ 3.7). Four of the seven clusters were then simply "archived", "has Discussions", "has Pages" and "no wiki". We therefore chose numeric-only features. Booleans and categorical variables are used only to *profile* the clusters.
 
-**Choosing k.** Figure 4 shows inertia and the mean silhouette for k = 2–10 (k-means, n_init = 10). The elbow is not clear. The silhouette peaks at **k = 4 (0.213)**, with k = 5 practically tied (0.212), and every value is below 0.25, which indicates weak structure.
+**Choosing k.** Figure 4 shows inertia and the mean silhouette [8] for k = 2–10 (k-means, n_init = 10). The elbow is not clear. The silhouette peaks at **k = 4 (0.213)**, with k = 5 practically tied (0.212), and every value is below 0.25, which indicates weak structure.
 
-We chose k = 4 because it has the highest silhouette, is parsimonious, and gives interpretable clusters of at least 14 % each. Table 6 notes one caveat: **k = 5 is more reproducible** across methods (k-means vs Ward ARI 0.52 against 0.29). The choice is a judgement call.
+We chose k = 4 because it has the highest silhouette, is parsimonious, and gives interpretable clusters of at least 14 % each. Table 6 notes one caveat: **k = 5 is more reproducible** across methods (k-means vs Ward adjusted Rand index, ARI [9], 0.52 against 0.29). The choice is a judgement call.
 
 <figure><img src="figures/04_k_selection.png" style="width:100%"><figcaption>Figure 4. Choosing k for k-means: inertia (left, no clear elbow) and mean silhouette on a 5,000-repo sample (right, maximum at k = 4, all values below the 0.25 "weak structure" line).</figcaption></figure>
 
@@ -397,10 +397,10 @@ Versions were measured at documentation time (2026-12-21) and are assumed unchan
 
 | Package | Version | Package | Version |
 |---|---|---|---|
-| Python | 3.11.1 | scikit-learn | 1.9.0 |
-| pandas | 2.3.2 | statsmodels | 0.15.0 |
-| numpy | 2.3.2 | matplotlib | 3.10.6 |
-| scipy | 1.17.1 | seaborn | 0.13.2 |
+| Python | 3.11.1 | scikit-learn [11] | 1.9.0 |
+| pandas [14] | 2.3.2 | statsmodels [15] | 0.15.0 |
+| numpy [13] | 2.3.2 | matplotlib [16] | 3.10.6 |
+| scipy [12] | 1.17.1 | seaborn [17] | 0.13.2 |
 | requests | 2.32.3 | nbformat / nbconvert | 5.10.4 / 7.17.1 |
 
 OS: Windows 11. Run order and approximate run times: `README.md`.
