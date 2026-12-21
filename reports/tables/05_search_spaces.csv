@@ -1,0 +1,11 @@
+model,parameter,search space,n_iter
+LogisticRegression,C,"log-uniform[0.001, 100]",20
+RandomForest,n_estimators,"[200, 300, 500]",25
+RandomForest,max_depth,"[None, 8, 12, 16, 24]",25
+RandomForest,min_samples_leaf,"[1, 2, 5, 10, 20]",25
+RandomForest,max_features,"['sqrt', 'log2', 0.3, 0.5]",25
+HistGradientBoosting,learning_rate,"log-uniform[0.01, 0.3]",25
+HistGradientBoosting,max_depth,"[None, 3, 5, 8]",25
+HistGradientBoosting,max_leaf_nodes,"[15, 31, 63, 127]",25
+HistGradientBoosting,l2_regularization,"log-uniform[0.0001, 10]",25
+HistGradientBoosting,max_iter,"[100, 200, 400]",25

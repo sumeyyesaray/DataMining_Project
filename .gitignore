@@ -19,3 +19,6 @@ data/processed/*.csv
 # public 200-row sample without owner logins (committed on purpose)
 !data/sample/
 !data/sample/*.csv
+
+# trained models (rebuild with notebooks/05_classification.ipynb)
+models/
