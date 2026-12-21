@@ -278,7 +278,7 @@ textbox(s, 1.0, 1.6, 11.3, 1.8, "Can Repository Characteristics Predict GitHub P
         size=44, bold=True, anchor=MSO_ANCHOR.BOTTOM)
 textbox(s, 1.0, 3.5, 11.3, 0.8, "An end-to-end data mining study of 24,938 GitHub repositories",
         size=24, color=MUTED)
-textbox(s, 1.0, 4.8, 11.3, 1.6, ["Team: ____", "CENG 3521 Data Mining · Instructor: ____", "Date: ____"],
+textbox(s, 1.0, 4.8, 11.3, 1.6, ["Sinan Kaçar (220709053) · Sümeyye Saray (220709070)", "CENG 3521 Data Mining – Prof. Bekir Taner Dinçer"],
         size=22)
 notes(s, """
 Hello everyone. Our project asks a simple question: can the visible properties of a GitHub repository
