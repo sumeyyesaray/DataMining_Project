@@ -3,11 +3,9 @@
 # Can Repository Characteristics Predict GitHub Popularity?
 ## An end-to-end data mining study on 24,938 repositories collected from the GitHub Search API
 
-**Course / Instructor:** CENG 3521 Data Mining / ____
+**Course / Instructor:** CENG 3521 Data Mining – Prof. Bekir Taner Dinçer
 
-**Team members:** ____
-
-**Due date:** ____
+**Team members:** Sinan Kaçar (220709053), Sümeyye Saray (220709070)
 
 Data access date: 2026-12-07 (14:58–15:32 UTC) · Code and documentation: project repository (`README.md`)
 
