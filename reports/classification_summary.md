@@ -24,8 +24,8 @@ No outcome variables (stars, forks, log_stars, log_forks) or cluster labels are 
 | Dummy (most_frequent) | 0.281 ± 0.001 | 0.280–0.283 | 0.615 | 1.000 | 0.000 | 0.000 | 0.1 |
 | Dummy (stratified) | 0.333 ± 0.006 | 0.325–0.342 | 0.593 | 0.737 | 0.235 | 0.029 | 0.1 |
 | LogisticRegression | 0.468 ± 0.007 | 0.459–0.477 | 0.657 | 0.705 | 0.375 | 0.710 | 0.2 |
-| RandomForest | 0.523 ± 0.009 | 0.514–0.534 | 0.697 | 0.761 | 0.495 | 0.360 | 6.0 |
-| HistGradientBoosting | 0.508 ± 0.003 | 0.503–0.511 | 0.681 | 0.730 | 0.491 | 0.418 | 6.8 |
+| RandomForest | 0.523 ± 0.009 | 0.514–0.534 | 0.697 | 0.761 | 0.495 | 0.360 | 6.6 |
+| HistGradientBoosting | 0.508 ± 0.003 | 0.503–0.511 | 0.681 | 0.730 | 0.491 | 0.418 | 7.9 |
 
 **Selected: RandomForest.** It beats HistGradientBoosting in every fold. Fold std ≤ 0.009. Accuracy is misleading: the "always low" baseline has the highest accuracy (0.729).
 CV scores of tuned models are slightly optimistic (tuned on the same folds, no nested CV).
