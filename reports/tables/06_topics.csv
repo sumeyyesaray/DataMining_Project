@@ -1,0 +1,11 @@
+topic,name,top15_terms,n_repos,npmi_coherence,pct_of_corpus
+0,Web front-end (HTML/CSS/JS),"javascript, html, css, js, web, vue, website, html css, using, node, css javascript, nodejs, php, node js, typescript",1013,0.20564804050243563,4.7109705622471285
+1,Python packages & tools,"python, package, django, python package, python library, bot, machine-learning, python implementation, using python, flask, scripts, analysis, algorithm, telegram, sdk",1195,-0.34124084462722143,5.557364088731805
+2,Research code releases,"code, source, source code, paper, open, open source, code paper, repository, official, neural, vs, official code, vs code, contains, visual",1093,0.25023654103279114,5.083011672789843
+3,Paper implementations (PyTorch),"implementation, pytorch, pytorch implementation, official, paper, official implementation, network, protocol, implementation paper, algorithm, cvpr, official pytorch, deep-learning, tensorflow, neural",894,0.052963626384735105,4.15755941031484
+4,Mobile apps (Android/iOS/Flutter),"android, app, flutter, ios, kotlin, dart, java, android app, web, application, swift, mobile, compose, using, ui",1473,0.16538043393132587,6.850206947867739
+5,API clients & wrappers,"api, client, rest, wrapper, rest api, golang, api client, nodejs, unofficial, sdk, api wrapper, rest-api, php, node, http",876,0.13754124744898744,4.073850160442729
+6,Machine & deep learning,"learning, data, machine, deep, machine learning, using, deep learning, machine-learning, deep-learning, model, ai, course, models, paper, reinforcement",2772,0.2990116477012634,12.891224480305075
+7,Generic tools & libraries (catch-all),"library, rust, simple, tool, plugin, game, using, based, unity, windows, linux, written, golang, files, server",7525,0.017264459282159805,34.99511696042413
+8,React / TypeScript ecosystem,"react, typescript, native, nextjs, reactjs, react native, component, template, js, react-native, tailwindcss, redux, built, components, app",1123,0.24104583899800977,5.2225270892433615
+9,Open-source & Hacktoberfest projects,"project, hacktoberfest, repository, github, website, open, hacktoberfest-accepted, documentation, open source, repo, docker, open-source, contains, source, projects",2251,0.1507398933172226,10.468306747895642

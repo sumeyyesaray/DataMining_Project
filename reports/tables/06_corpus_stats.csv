@@ -1,0 +1,11 @@
+,value
+repos in data,24938.0
+documents in corpus (repos),21503.0
+distinct documents,21464.0
+tokens per document: median,8.0
+tokens per document: mean,10.265079291261685
+tokens per document: 90th percentile,19.0
+tokens per document: max,121.0
+"raw vocabulary (distinct tokens, after stop words)",49062.0
+share of repos with >= 1 topic,0.409094554495148
+likely non-English descriptions (%),8.795625554984344

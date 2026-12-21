@@ -1,0 +1,11 @@
+,mean_jaccard_over_5_runs
+0: Web front-end (HTML/CSS/JS),0.45665445665445664
+1: Python packages & tools,0.9272727272727274
+2: Research code releases,0.8969696969696971
+3: Paper implementations (PyTorch),0.9636363636363636
+4: Mobile apps (Android/iOS/Flutter),0.7766233766233767
+5: API clients & wrappers,0.9272727272727274
+6: Machine & deep learning,0.7076923076923076
+7: Generic tools & libraries (catch-all),0.8493506493506494
+8: React / TypeScript ecosystem,0.5272727272727273
+9: Open-source & Hacktoberfest projects,0.6096530920060332

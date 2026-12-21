@@ -1,0 +1,11 @@
+topic_name,low,medium,high
+API clients & wrappers,626,221,29
+Generic tools & libraries (catch-all),5303,1913,309
+Machine & deep learning,1974,690,108
+Mobile apps (Android/iOS/Flutter),1021,393,59
+Open-source & Hacktoberfest projects,1651,531,69
+Paper implementations (PyTorch),596,262,36
+Python packages & tools,876,273,46
+React / TypeScript ecosystem,777,302,44
+Research code releases,799,252,42
+Web front-end (HTML/CSS/JS),724,251,38
