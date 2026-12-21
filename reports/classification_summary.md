@@ -23,9 +23,9 @@ No outcome variables (stars, forks, log_stars, log_forks) or cluster labels are 
 |---|---|---|---|---|---|---|---|
 | Dummy (most_frequent) | 0.281 ± 0.001 | 0.280–0.283 | 0.615 | 1.000 | 0.000 | 0.000 | 0.1 |
 | Dummy (stratified) | 0.333 ± 0.006 | 0.325–0.342 | 0.593 | 0.737 | 0.235 | 0.029 | 0.1 |
-| LogisticRegression | 0.468 ± 0.007 | 0.459–0.477 | 0.657 | 0.705 | 0.375 | 0.710 | 0.3 |
-| RandomForest | 0.523 ± 0.009 | 0.514–0.534 | 0.697 | 0.761 | 0.495 | 0.360 | 7.8 |
-| HistGradientBoosting | 0.508 ± 0.003 | 0.503–0.511 | 0.681 | 0.730 | 0.491 | 0.418 | 9.2 |
+| LogisticRegression | 0.468 ± 0.007 | 0.459–0.477 | 0.657 | 0.705 | 0.375 | 0.710 | 0.2 |
+| RandomForest | 0.523 ± 0.009 | 0.514–0.534 | 0.697 | 0.761 | 0.495 | 0.360 | 6.0 |
+| HistGradientBoosting | 0.508 ± 0.003 | 0.503–0.511 | 0.681 | 0.730 | 0.491 | 0.418 | 6.8 |
 
 **Selected: RandomForest.** It beats HistGradientBoosting in every fold. Fold std ≤ 0.009. Accuracy is misleading: the "always low" baseline has the highest accuracy (0.729).
 CV scores of tuned models are slightly optimistic (tuned on the same folds, no nested CV).
@@ -69,6 +69,21 @@ Confusion matrix (row % = recall per true class, counts in brackets):
 - Errors are almost all one band away. Only 1.7 % of test repos are off by two bands (low↔high). More than half of the true "high" repos are predicted "medium".
 - AP for "high" is 0.286 vs 0.037 for a random model: useful ranking, but low precision.
 - Version (b) without RC features: test macro F1 **0.416**, matching its CV value.
+
+## Post-hoc (exploratory) — also removing has_discussions
+**This analysis is post-hoc.** The idea came up while interpreting the Logistic Regression coefficients, i.e. **after the test set had been evaluated**.
+It is therefore reported as exploratory, run on **cross-validation only (training days, test set not used)**, and the **final model is unchanged** (RandomForest, all features).
+
+| variant (CV, training days only) | macro F1 | Δ vs (a) | Δ vs (b) | recall medium | recall high |
+|---|---|---|---|---|---|
+| (a) all features | 0.523 ± 0.009 | +0.000 | +0.106 | 0.495 | 0.360 |
+| (b) − open_issues, days_since_push | 0.417 ± 0.007 | -0.106 | +0.000 | 0.377 | 0.191 |
+| (c) − open_issues, days_since_push, has_discussions | 0.408 ± 0.004 | -0.115 | -0.009 | 0.392 | 0.158 |
+| (d) − has_discussions only | 0.518 ± 0.006 | -0.005 | +0.101 | 0.491 | 0.342 |
+
+Per-fold Δ macro F1, (c) − (b): -0.021, -0.012, -0.004, -0.006, +0.000. Per-fold Δ, (d) − (a): -0.007, -0.018, -0.010, +0.010, -0.000.
+has_discussions adds little once the other features are present (−0.005 alone, within fold noise). Removing it together with the two pre-registered features moves the
+conservative estimate from ≈ 0.42 to ≈ 0.41 macro F1.
 
 ## What the model relies on (association, not cause)
 | feature | permutation importance (test, Δ macro F1) | RF impurity importance |

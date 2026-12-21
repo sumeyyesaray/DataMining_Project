@@ -1,4 +1,4 @@
 model,best_cv_f1_macro,best_params,search_minutes
-LogisticRegression,0.46820322746774395,{'C': np.float64(0.42052)},0.18182252499997656
-RandomForest,0.5228864924161144,"{'n_estimators': 500, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': None}",4.06353819833336
-HistGradientBoosting,0.5076289646745998,"{'l2_regularization': np.float64(0.72648), 'learning_rate': np.float64(0.01966), 'max_depth': 8, 'max_iter': 400, 'max_leaf_nodes': 63}",2.526223866666745
+LogisticRegression,0.46820322746774395,{'C': np.float64(0.42052)},0.14496592333331743
+RandomForest,0.5228864924161144,"{'n_estimators': 500, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': None}",3.073767598333264
+HistGradientBoosting,0.5076289646745998,"{'l2_regularization': np.float64(0.72648), 'learning_rate': np.float64(0.01966), 'max_depth': 8, 'max_iter': 400, 'max_leaf_nodes': 63}",2.000072676666605
