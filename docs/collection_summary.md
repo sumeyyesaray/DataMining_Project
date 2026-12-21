@@ -10,7 +10,7 @@ Anything that could not be verified from those files is marked **unknown**.
 | API | GitHub REST API, **Search repositories** |
 | Endpoint | `GET https://api.github.com/search/repositories` |
 | Headers | `Authorization: Bearer <GITHUB_TOKEN>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, and a descriptive `User-Agent` that names the course project |
-| Authentication | Personal access token read from the environment variable `GITHUB_TOKEN`. It never appears in code, notebooks or Git. |
+| Authentication | **Fine-grained** personal access token (read-only access to public repositories is sufficient), read from the environment variable `GITHUB_TOKEN`. It never appears in code, notebooks or Git. |
 | Script | `collect.py` (run as `python collect.py --days 40 --seed 42`, which are the defaults) |
 
 ## Query parameters
@@ -95,8 +95,8 @@ Records per day: 407 – 890 (median 623). Target distribution: low 18,201, medi
 
 ## Software environment
 
-The versions below were recorded on the machine used for the analysis (2026-12-21). Whether they were identical during collection on 2026-12-07 is **unknown**,
-because the collector did not log versions. Collection only uses `requests` and the standard library.
+Versions were **measured at documentation time (2026-12-21) and are assumed unchanged since collection (2026-12-07)**. The collector did not log versions itself,
+so this assumption cannot be verified from the raw files. Collection only uses `requests` and the standard library.
 
 | Package | Version |
 |---|---|
@@ -115,6 +115,6 @@ OS: Windows 11. `requirements.txt` lists minimum versions.
 
 ## Unknown or not recorded
 
-- The exact `requests` / Python versions at collection time (see above).
-- The token type (classic or fine-grained) and its scopes. The token is not stored. A token with no extra scopes is enough for public search.
+- The exact `requests` / Python versions at collection time: assumed equal to the documented versions (see above).
+- The token's exact permission settings and expiry. The token type (fine-grained) is known, but the token itself is not stored.
 - Whether GitHub's search index was complete for the sampled days. The API reported `incomplete_results = False`, but GitHub does not document how complete the index is.

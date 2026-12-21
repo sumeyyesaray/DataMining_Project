@@ -94,10 +94,15 @@ Raw API field names refer to an item of the Search API response (`items[*]`). Da
 | medium | 50 – 499 | 5,887 | 23.61 |
 | high | ≥ 500 | 850 | 3.41 |
 
-- The thresholds were **fixed before looking at the data**. They are hard-coded in `build_dataset.py`, and `02_cleaning` asserts consistency. They have not been changed since.
+- **When:** the thresholds were set at the project-proposal stage, **before the data were collected** (collection took place on 2026-12-07), and therefore before anyone looked at the data.
+  They are hard-coded in `build_dataset.py`, and `02_cleaning` asserts consistency. They have not been changed since.
 - **Rationale:** 10 is the population floor (the `stars:>=10` query filter). 50 and 500 are round numbers. They give bands of about one order of magnitude on the
   star scale (stars are extremely right-skewed, so a log-like split separates "small", "noticed" and "widely known" repos).
   The thresholds were **not** chosen for class balance. The resulting imbalance (3.4 % high) is handled with `class_weight="balanced"` and macro F1 in Phase 5.
+
+> **Scope.** The population contains only repositories with **at least 10 stars**. Repos with 0–9 stars, which are the large majority of all GitHub repositories, are excluded by design.
+> So "low" means 10–49 stars, not "unpopular" in general. All results (statistics, clusters, classifiers, topics) apply **only to this population**: public, non-fork repos with ≥ 10 stars,
+> created 2019–2024, as observed on 2026-12-07. They should not be generalised to all GitHub repositories, to forks, or to repos created in other periods.
 
 ## REFERENCE_DATE
 

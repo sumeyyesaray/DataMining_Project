@@ -11,10 +11,23 @@
   - It honours the access controls: the search returns public repositories only (`is:public`), and no login wall, CAPTCHA or other protection was bypassed.
 
 ## Terms of service and API rules
-- The project follows our reading of the **GitHub Terms of Service**, the **GitHub Acceptable Use Policies** and the **REST API documentation**, including the rate limits.
-  As we understand them, the Acceptable Use Policies allow researchers to use *public, non-personal* information for research, on the condition that resulting publications are open access.
-  They prohibit using GitHub data for spam or for selling personal information, and they prohibit excessive automated load. This project is a non-commercial course project.
-  It uses repository-level metadata only, and it does not use any of the data to contact anyone.
+- The project follows the **GitHub Terms of Service**, the **GitHub Acceptable Use Policies** and the **REST API documentation**, including the rate limits.
+- **GitHub Acceptable Use Policies, Section 7 "Information Usage Restrictions":**
+  - The section applies to information "scraped, collected through our API, or obtained otherwise". It defines scraping as automated extraction by bots or webcrawlers and states that
+    "Scraping does not refer to the collection of information through our API". Our API-based collection is therefore **not scraping**. API use is governed by the
+    Terms of Service (Section H, API Terms).
+  - Researchers may use **public, non-personal information** for research purposes, provided that any resulting publications are **open access**.
+    Our data are public repository metadata. The code, reports and results of this project are openly available in a public GitHub repository.
+  - Information may **not** be used for spamming, including unsolicited e-mails to users, or for selling personal information (for example to recruiters or job boards). This project contacts nobody and sells nothing.
+  - Use of the information must comply with the GitHub Privacy Statement.
+- **GitHub Acceptable Use Policies, Section 8 "Privacy":**
+  - "Misuse of personal information is prohibited." Anyone collecting data from the Service must comply with the **GitHub Privacy Statement**, especially for personal information.
+  - Personal information may be used only for the purpose the user authorised. It must be reasonably secured, and complaints and removal requests must be answered promptly.
+  - In this project, personal data are minimised: only `full_name`, which contains the owner login, is kept, in local git-ignored files, for traceability, and it is never analysed or published (see below).
+    If a repository owner asked for removal, we would delete their rows and raw files.
+- Source: GitHub Acceptable Use Policies, https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies (accessed 2026-12-21; the page shows no version date).
+  The Privacy Statement is at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
+- This is a non-commercial course project. It uses repository-level metadata only and does not use any of the data to contact anyone.
 - **Pacing:** requests were strictly sequential, with a 2.5 s pause after every page. The observed interval was a median of 8 s (about 7–8 requests per minute, against a limit of 30).
   The remaining quota never fell below 21/30.
   - The script respects `Retry-After` and `X-RateLimit-Reset`.
