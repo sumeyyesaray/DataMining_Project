@@ -22,3 +22,6 @@ data/processed/*.csv
 
 # trained models (rebuild with notebooks/05_classification.ipynb)
 models/
+
+# separate data submission for the course system (contains owner logins; never commit)
+data_submission.zip
