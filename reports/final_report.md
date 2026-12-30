@@ -9,7 +9,7 @@
 
 **Section:** ____
 
-Data access date: 2026-12-07 (14:58–15:32 UTC) · Code and documentation: project repository (`README.md`)
+Data access date: 2026-12-07 (14:58–15:32 UTC) · Code and documentation: <https://github.com/sumeyyesaray/DataMining_Project>
 
 </div>
 

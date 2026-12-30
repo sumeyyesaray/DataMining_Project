@@ -540,7 +540,7 @@ second, specific trend terms like llm or awesome-list. A text-only classifier re
 s = new_slide("Conclusions and limitations", 12)
 textbox(s, 0.6, 1.65, 6.0, 0.6, "Three messages", size=24, bold=True, color=ACCENT)
 bullets(s, 0.6, 2.3, 6.1, 4.6, [
-    "Popularity band is **moderately predictable** (test 0.50 vs 0.33), but half the gain is suspect",
+    "Popularity band is **moderately predictable** (test 0.50 vs 0.33 baseline in CV), but half the gain is suspect",
     "Repos form a **continuum**, not natural groups",
     "**Documentation and activity** go with popularity; age and topic do not",
 ], size=22, space_after=16)
