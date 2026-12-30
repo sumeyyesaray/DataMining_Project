@@ -31,7 +31,7 @@ deep-learning, robotics. **low:** generic words (using, website, site, workshop,
 | 14 | 139.10 | 0.843 | 0.071 |
 | 15 | 138.95 | 0.827 | 0.055 |
 
-Reconstruction error has no elbow (almost linear). NPMI is highest at k = 6 and has a local peak at k = 10, and diversity stays ≥ 0.89 up to k = 10. **Chosen k = 10**: close to the best
+Reconstruction error has no elbow (almost linear). NPMI is highest at k = 6 and has a local peak at k = 10, and diversity stays ≥ 0.88 up to k = 10. **Chosen k = 10**: close to the best
 coherence and diversity, and much more interpretable than k = 6, which merges web/React/JS and mixes PyTorch with Rust. This is a judgement call.
 
 ## Topics (k = 10)

@@ -381,7 +381,7 @@ is our key message here: with 25 thousand rows, almost anything is significant, 
 Second, a chi-square test of license group against band: chi-square 580, Cramer's V 0.11, a small effect.
 Unlicensed repositories have only 1.6 percent high, against 4.7 percent for licensed ones. The difference
 is 3.1 percentage points, with a 95 percent confidence interval of 2.7 to 3.5 from a bootstrap that
-resamples whole days. Resampling days matters: for median age, a row bootstrap interval is under a day wide, the day bootstrap about 600 days.
+resamples whole days. Resampling days matters: for median age, a row bootstrap interval is under a day wide, the day bootstrap about 615 days.
 """)
 
 # 7 Clustering
@@ -552,7 +552,7 @@ bullets(s, 7.1, 2.3, 5.7, 4.6, [
 ], size=22, space_after=16)
 notes(s, """
 To conclude, three messages. First, the popularity band is moderately predictable: a test macro F1 of 0.50
-against 0.33 for a baseline. But about half of that gain comes from features that may be consequences of
+against 0.33 for a stratified baseline in cross-validation. But about half of that gain comes from features that may be consequences of
 popularity; without them we reach about 0.42. Second, repositories do not form natural groups; our four
 clusters describe a continuum. Third, across all phases, documentation and activity go together with higher
 bands, while age and broad topic do not. The main limitations: we have a single snapshot, so we can only

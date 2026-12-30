@@ -84,7 +84,7 @@ Get-Content .env | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$k"
 | 3 | `notebooks/02_cleaning.ipynb` | `data/processed/repos_clean.csv`, `feature_spec.json`, `data/sample/repos_clean_sample.csv`, `reports/cleaning_log.md` | < 1 min |
 | 4 | `notebooks/03_eda.ipynb` | `data/processed/split.csv` (day-grouped train/test split), `reports/figures/03_*`, `reports/tables/03_*`, `reports/eda_summary.md` | < 1 min |
 | 5 | `notebooks/04_clustering.ipynb` | `reports/figures/04_*`, `reports/tables/04_*`, `reports/clustering_summary.md` | < 1 min |
-| 6 | `notebooks/05_classification.ipynb` | `models/*`, `reports/figures/05_*`, `reports/tables/05_*`, `reports/classification_summary.md` | ~7 min (hyper-parameter search) |
+| 6 | `notebooks/05_classification.ipynb` | `models/*`, `reports/figures/05_*`, `reports/tables/05_*`, `reports/classification_summary.md` | ~8–9 min (hyper-parameter search) |
 | 7 | `notebooks/06_text_mining.ipynb` | `reports/figures/06_*`, `reports/tables/06_*`, `reports/text_mining_summary.md` | ~1 min (reads `data/raw/` read-only) |
 | 8 | `python scripts/build_presentation.py` | `reports/figures/slides_*.png`, `reports/presentation.pptx` | < 1 min |
 | 9 | `python scripts/build_report_pdf.py` | `reports/final_report.pdf` (from `reports/final_report.md`) | < 1 min |
@@ -122,6 +122,7 @@ and a different `REFERENCE_DATE` from ours, so numbers will not match exactly. T
   and can be used to try the code. Results in `reports/` come from the full 24,938 rows.
 - Fitted models (`models/`) are also not committed. They are rebuilt by notebook 05.
 - For grading, the full data (`data/raw/`, `data/interim/repos_flat.csv`, `data/processed/*.csv`) is submitted separately through the course system as `data_submission.zip`. It is not published here (git-ignored).
+  To reproduce our exact numbers with it: unpack the archive into the project root (it contains the `data/` paths), skip steps 1–2, and start at step 3.
 
 ## Documentation
 
