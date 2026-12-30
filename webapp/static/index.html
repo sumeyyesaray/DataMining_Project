@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub star bands</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ffd43b' stroke='%23191919' d='M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="name">GitHub star bands</span>
+  <div role="tablist" aria-label="Pages">
+    <button role="tab" id="tab_predict" aria-controls="predict" aria-selected="true">Predict</button>
+    <button role="tab" id="tab_analysis" aria-controls="analysis" aria-selected="false" tabindex="-1">Analysis</button>
+  </div>
+</header>
+
+<main>
+<div id="notice" role="alert" hidden>
+  <h2 id="notice_title"></h2>
+  <p id="notice_text"></p>
+  <ol id="notice_steps"></ol>
+  <button type="button" id="retry">Try again</button>
+</div>
+
+<section id="predict" role="tabpanel" aria-labelledby="tab_predict" tabindex="-1">
+  <h1>Estimate a GitHub repository’s star band from its activity, size and settings, without using its stars or forks.</h1>
+  <form id="lookup">
+    <label for="repo">Repository</label>
+    <div class="row">
+      <input id="repo" placeholder="owner/name" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="primary" id="load">Load</button>
+      <button type="button" id="random">Try a random repository</button>
+    </div>
+  </form>
+  <p id="msg" role="status"></p>
+
+  <div id="loaded" hidden>
+    <article id="card">
+      <p id="source"></p>
+      <div class="cols">
+        <div aria-live="polite">
+          <p class="cap">Predicted band</p>
+          <p id="band"></p>
+          <p id="range"></p>
+          <p id="actual"></p>
+        </div>
+        <div>
+          <p class="cap">Model score</p>
+          <div id="scores"></div>
+          <p class="note">Higher means a stronger match. These scores are not calibrated probabilities.</p>
+        </div>
+      </div>
+      <p id="explain"></p>
+      <p id="warn"></p>
+    </article>
+
+    <details id="advanced">
+      <summary>Advanced settings</summary>
+      <p>Change any value to update the prediction. <button type="button" id="reset" hidden>Undo changes</button></p>
+      <form id="features">
+        <div class="fields">
+          <label>Open issues and PRs<input type="number" id="open_issues" min="0" step="any"></label>
+          <label>Topics<input type="number" id="topics_count" min="0" step="any"></label>
+          <label>Days since last push<input type="number" id="days_since_push" min="0" step="any"><small></small></label>
+          <label>Repository age in days<input type="number" id="repo_age_days" min="0" step="any"><small></small></label>
+          <label>Size in KB<input type="number" id="size_kb" min="0" step="any"><small></small></label>
+          <label>Description characters<input type="number" id="description_len" min="0" step="any"></label>
+          <label>Language<select id="language"></select></label>
+          <label>License<select id="license"></select></label>
+          <label>Owner<select id="owner_type"><option value="User">Person</option><option value="Organization">Organization</option></select></label>
+        </div>
+        <fieldset>
+          <legend>Repository settings</legend>
+          <label><input type="checkbox" id="has_wiki">Wiki</label>
+          <label><input type="checkbox" id="has_pages">Pages</label>
+          <label><input type="checkbox" id="has_discussions">Discussions</label>
+          <label><input type="checkbox" id="archived">Archived</label>
+        </fieldset>
+      </form>
+      <p id="second"></p>
+      <h2>How the model reacts when only this changes</h2>
+      <label for="sweep" class="hide">Feature to change</label>
+      <select id="sweep"></select>
+      <p class="finding" id="f_curve"></p>
+      <svg id="curve" tabindex="0" role="img" aria-label="Model scores for the three bands as one feature changes. Use the arrow keys to read values."></svg>
+      <div class="legend" id="curve_legend"></div>
+      <p class="note">This is the behaviour of the model. It does not say that changing a repository would earn it stars.</p>
+    </details>
+  </div>
+</section>
+
+<section id="analysis" role="tabpanel" aria-labelledby="tab_analysis" tabindex="-1" hidden>
+  <nav aria-label="Analysis sections"><a href="#data">Data</a><a href="#groups">Groups</a><a href="#model">Model</a><a href="#themes">Themes</a><a href="#limits">Limits</a></nav>
+
+  <section id="data">
+    <h2>Data</h2>
+    <p id="data_intro"></p>
+    <h3>Sampled days</h3>
+    <p class="finding" id="f_days"></p>
+    <svg id="days" role="img" aria-label="Timeline of the sampled creation days"></svg>
+    <div class="legend"><span><i class="solid"></i>Training day</span><span><i class="hollow"></i>Test day</span><span>Taller bar: more repositories that day</span></div>
+    <h3>Size of each band</h3>
+    <p class="finding" id="f_share"></p>
+    <div id="share" class="tall"></div>
+    <div class="legend" id="share_legend"></div>
+    <h3>The median repository in each band</h3>
+    <p class="finding" id="f_medians"></p>
+    <div id="medians"></div>
+  </section>
+
+  <section id="groups">
+    <h2>Groups</h2>
+    <p id="groups_intro"></p>
+    <h3>Four maps of the same repositories</h3>
+    <p class="finding" id="f_groups"></p>
+    <div id="cards"></div>
+    <div class="legend"><span><i class="dot"></i>Repository in this group</span><span><i class="dot pale"></i>Other repositories</span><span id="you_key" hidden><b class="star">★</b>The repository on the Predict tab</span></div>
+    <div class="legend" id="groups_legend"></div>
+    <p class="note" id="pca_note"></p>
+  </section>
+
+  <section id="model">
+    <h2>Model</h2>
+    <div class="figures" id="figures"></div>
+    <div class="two">
+      <div>
+        <h3>Model comparison</h3>
+        <p class="finding" id="f_cv"></p>
+        <div id="cv" class="dots"></div>
+        <p class="note" id="cv_note"></p>
+      </div>
+      <div>
+        <h3>Test errors</h3>
+        <p class="finding" id="f_confusion"></p>
+        <div class="scroll"><table id="confusion"></table></div>
+        <p class="note">Each row is a true band and adds up to 100%. Darker means a larger share.</p>
+      </div>
+    </div>
+    <h3>What the model relies on</h3>
+    <p class="finding" id="f_importance"></p>
+    <div id="importance" class="dots wide"></div>
+    <p class="note">Drop in test macro F1 when one feature is shuffled. The line shows one standard deviation, the dashed line is zero.</p>
+  </section>
+
+  <section id="themes">
+    <h2>Themes</h2>
+    <p id="themes_intro"></p>
+    <h3>Share of high repositories by theme</h3>
+    <p class="finding" id="f_topics"></p>
+    <div id="topics" class="dots wide"></div>
+    <p class="note" id="topics_note"></p>
+  </section>
+
+  <section id="limits">
+    <h2>Limits</h2>
+    <ul>
+      <li><b id="limit_recall"></b><span id="limit_recall_text"></span></li>
+      <li><b>Association only</b>Issues, pushes and discussions were measured on the same day as the stars. They can be results of popularity.</li>
+      <li><b>Few popular examples</b><span id="limit_few"></span></li>
+      <li><b>A specific population</b>Public, non-fork repositories created in 2019–2024 with at least 10 stars. Others fall outside what the model learned.</li>
+      <li><b>Fixed bands</b>A repository with 49 stars and one with 50 are in different bands, although they are nearly the same.</li>
+      <li><b>Scores are not probabilities</b>They are averaged tree votes under balanced class weights. Use them to compare bands, not as chances.</li>
+    </ul>
+  </section>
+</section>
+</main>
+<footer>CENG 3521 Data Mining term project. Loading a repository sends its name to the GitHub API. This page stores nothing.</footer>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

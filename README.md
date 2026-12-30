@@ -25,6 +25,7 @@ data/
   interim/    repos_flat.csv                                    (git-ignored)
   processed/  repos_clean.csv, feature_spec.json, split.csv     (CSVs git-ignored)
   sample/     repos_clean_sample.csv: public 200-row sample     (committed)
+webapp/       local web interface: server.py, build_data.py, static/ (page and its aggregated data)
 models/       fitted Phase 5 pipelines                          (git-ignored)
 reports/
   figures/    all figures (NN_*.png, NN = notebook number)
@@ -93,6 +94,22 @@ jupyter nbconvert --to notebook --execute --inplace 02_cleaning.ipynb
 
 `collect.py` caches every page, so re-running it never downloads a page twice. Note that the API returns **current** data: a new collection gives different star counts
 and a different `REFERENCE_DATE` from ours, so numbers will not match exactly. To reproduce our exact numbers, you need the original `data/raw/`.
+
+## Web interface
+
+```bash
+python webapp/server.py        # opens http://127.0.0.1:8000 in the default browser
+```
+
+On Windows, double-clicking `start_website.bat` does the same. Closing its window stops the site.
+
+The page has two tabs. **Predict** estimates the popularity band of a repository with the fitted Phase 5 models. **Analysis** shows the main results and limits of every phase.
+A repository can be loaded by `owner/name` from the GitHub API (needs internet; `GITHUB_TOKEN` is optional) or drawn at random from the test days. Its values can then be edited under "Advanced settings".
+
+- It needs no packages beyond `requirements.txt` and runs only on your own computer.
+- Prediction needs `models/`, so run notebook 05 first. Without the models, the Predict tab explains what to do and the Analysis tab still works.
+- `stars` and `forks` are never sent to a model. They are only used to show the actual band next to the prediction.
+- The page reads `webapp/static/data.json`: aggregates, anonymous PCA points and feature rows from the public sample. After re-running the notebooks, rebuild it with `python webapp/build_data.py`.
 
 ## Reproducibility
 
