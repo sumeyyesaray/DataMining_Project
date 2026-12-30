@@ -7,8 +7,6 @@
 
 **Team members:** Sinan Kaçar (220709053), Sümeyye Saray (220709070)
 
-**Section:** ____
-
 Data access date: 2026-12-07 (14:58–15:32 UTC) · Code and documentation: <https://github.com/sumeyyesaray/DataMining_Project>
 
 </div>
