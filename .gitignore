@@ -25,3 +25,6 @@ models/
 
 # separate data submission for the course system (contains owner logins; never commit)
 data_submission.zip
+
+# Internal audit notes (kept local, not published)
+reports/final_audit.md

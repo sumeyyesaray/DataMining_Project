@@ -27,4 +27,4 @@ Source: project handout, section 6 "Final submission checklist" (13 items). Stat
 
 - **Cover placeholders** (closed 2026-12-21). Course, instructor and team members are filled in on the report cover (md + PDF) and on slide 1; the due date was left out on purpose.
 - **PDF build script** (closed 2026-12-21). `scripts/build_report_pdf.py` rebuilds `reports/final_report.pdf` from `reports/final_report.md` (README step 9). A rebuild with this script gives the same 23 pages with identical text on every page.
-- **Pre-submission audit** (closed 2026-12-30). A clean clone ran every notebook and both build scripts without errors, and the main results matched the originals. The report gaps were filled and the low-risk code fixes were applied. Details and the remaining open points are in `reports/final_audit.md`.
+- **Pre-submission audit** (closed 2026-12-30). A clean clone ran every notebook and both build scripts without errors, and the main results matched the originals. The report gaps were filled and the low-risk code fixes were applied.
